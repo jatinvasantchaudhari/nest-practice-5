@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { AppModule } from './../src/app.module';
 import { Role } from './../src/common/enums/role.enum';
 import { TaskStatus } from './../src/common/enums/task-status.enum';
@@ -14,7 +14,7 @@ describe('CRM Task Manager (e2e)', () => {
   let taskId: number;
 
   beforeAll(async () => {
-    process.env.DB_TYPE = 'sqlite';
+    process.env.DB_TYPE = 'better-sqlite3';
     process.env.DB_DATABASE = ':memory:';
     process.env.JWT_SECRET = 'e2e_crm_task_manager_secret';
 
