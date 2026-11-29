@@ -30,15 +30,32 @@ import { Task } from './tasks/entities/task.entity';
 
         return {
           type: 'mysql',
-          host: config.get<string>('DB_HOST', 'localhost'),
-          port: Number(config.get<number>('DB_PORT', 3306)),
-          username: config.get<string>('DB_USERNAME', 'root'),
-          password: config.get<string>('DB_PASSWORD', ''),
-          database: config.get<string>('DB_DATABASE', 'crm_task_manager'),
+          host:
+            config.get<string>('DB_HOST') ||
+            config.get<string>('MYSQLHOST') ||
+            'localhost',
+          port: Number(
+            config.get<number>('DB_PORT') ||
+              config.get<number>('MYSQLPORT') ||
+              3306,
+          ),
+          username:
+            config.get<string>('DB_USERNAME') ||
+            config.get<string>('MYSQLUSER') ||
+            'root',
+          password:
+            config.get<string>('DB_PASSWORD') ||
+            config.get<string>('MYSQLPASSWORD') ||
+            '',
+          database:
+            config.get<string>('DB_DATABASE') ||
+            config.get<string>('MYSQLDATABASE') ||
+            'crm_task_manager',
           entities: [User, Customer, Task],
           synchronize: config.get<string>('DB_SYNCHRONIZE', 'true') === 'true',
           ssl:
-            config.get<string>('DB_SSL') === 'true'
+            config.get<string>('DB_SSL') === 'true' ||
+            config.get<string>('MYSQL_SSL') === 'true'
               ? { rejectUnauthorized: false }
               : false,
         };
